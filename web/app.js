@@ -14,7 +14,7 @@ const words = {
     export: 'Flipbook', exportSay: 'A transparent sheet of the whole slash for Unity, Godot and others.', cell: 'Picture size', grid: 'Pictures',
     straight: 'Straight alpha (most engines want this off)', ground: 'Include marks on the floor', make: 'Make flipbook', save: 'Save zip',
     files: 'Settings files', copy: 'Copy', copied: 'Copied', play: 'Play', pause: 'Pause', scrub: 'Time', speed: 'Speed',
-    start: 'Starting the generator', failed: 'This browser could not start the generator.', drawing: 'Drawing', making: 'Making', packing: 'Packing', old: 'Settings changed since this sheet was made.',
+    start: 'Starting the generator', failed: 'This browser could not start the generator.', making: 'Making', packing: 'Packing', old: 'Settings changed since this sheet was made.',
     saved: 'Saved', unsaved: 'It was not saved.', nosave: 'Files cannot be saved in this view. Open the page in a browser.', empty: 'Nothing to draw with these settings.',
     ink: { body: 'Body', dark: 'Shadow', edge: 'Edge', core: 'Core', floor: 'Floor' },
     el: { fire: 'Fire', water: 'Water', lightning: 'Lightning', crystal: 'Crystal', light: 'Light', poison: 'Poison', shadow: 'Shadow' },
@@ -31,7 +31,7 @@ const words = {
     export: '플립북', exportSay: '유니티와 고도 등에서 쓰는, 배경이 투명한 그림 한 장입니다.', cell: '한 칸 크기', grid: '칸 수',
     straight: '일반 알파로 저장 (보통은 끕니다)', ground: '바닥 자국도 넣기', make: '플립북 만들기', save: 'ZIP 내려받기',
     files: '설정 파일', copy: '복사', copied: '복사했습니다', play: '재생', pause: '멈춤', scrub: '시간', speed: '빠르기',
-    start: '생성기를 켜는 중입니다', failed: '이 브라우저에서는 생성기를 켤 수 없습니다.', drawing: '그리는 중', making: '만드는 중', packing: '묶는 중', old: '이 플립북을 만든 뒤에 값이 바뀌었습니다.',
+    start: '생성기를 켜는 중입니다', failed: '이 브라우저에서는 생성기를 켤 수 없습니다.', making: '만드는 중', packing: '묶는 중', old: '이 플립북을 만든 뒤에 값이 바뀌었습니다.',
     saved: '저장했습니다', unsaved: '저장하지 않았습니다.', nosave: '이 화면에서는 파일을 저장할 수 없습니다. 브라우저에서 페이지를 열어 주세요.', empty: '이 값으로는 그릴 것이 없습니다.',
     ink: { body: '몸통', dark: '그늘', edge: '테두리', core: '중심', floor: '바닥' },
     el: { fire: '불', water: '물', lightning: '번개', crystal: '수정', light: '빛', poison: '독', shadow: '그림자' },
@@ -40,10 +40,65 @@ const words = {
     mo: { tilt: ['기울기', '°'], height: ['높이', ' m'], blade: ['칼 길이', '배'], swing: ['휘두르는 시간', '초'], after: ['사라지는 시간', '초'], hit: ['맞는 순간', ''] },
     la: { facets: '깎인 면', sheet: '물막', lines: '빛줄기', burn: '불길', bolts: '번개 갈래', edges: '가장자리 선', shards: '파편', splash: '물보라', claws: '물줄기 갈퀴', droplets: '방울', sparks: '불똥', wisps: '연기', glints: '반짝임', haze: '안개빛', star: '타격 별빛', flash: '타격 섬광', ring: '충격 고리', swirl: '바닥 소용돌이', pool: '바닥 빛', dim: '주변 어둡게', aura: '둘레 빛', crest: '물마루', emission: '밝기', opacity: '진하기', gravity: '중력', drag: '공기 저항', spread: '퍼짐', curl: '휘말림', jagged: '들쭉날쭉', break_start: '부서지기 시작', break_span: '부서지는 길이', iridescence: '무지갯빛' },
   },
+  ja: {
+    lead: '数字をいくつか動かして斬撃エフェクトを作ります。', element: '属性', path: '軌道', undo: '元に戻す', reset: '初期値', dice: 'おまかせ',
+    matter: '性質', colour: '色', motion: '振りの形と時間', mirror: '反対向きに振る', layers: '細かい値',
+    layersSay: '上の性質から自動で決まった値です。動かすとその値に固定され、名前をダブルクリックすると自動に戻ります。',
+    mix: '火と液体が混ざり、どちらにも見えない範囲です。輝き、荒さ、重さのどれかを少し動かしてください。',
+    export: 'フリップブック', exportSay: 'UnityやGodotなどで使える、背景が透明な一枚の連続画像です。', cell: '1コマの大きさ', grid: 'コマ数',
+    straight: 'ストレートアルファで保存（通常はオフ）', ground: '床の跡も入れる', make: 'フリップブックを作る', save: 'ZIPを保存',
+    files: '設定ファイル', copy: 'をコピー', copied: 'コピーしました', play: '再生', pause: '停止', scrub: '時間', speed: '速さ',
+    start: '生成器を起動しています', failed: 'このブラウザでは生成器を起動できません。', making: '作成中', packing: 'まとめています', old: 'このフリップブックを作った後に値が変わりました。',
+    saved: '保存しました', unsaved: '保存しませんでした。', nosave: 'この画面ではファイルを保存できません。ブラウザでページを開いてください。', empty: 'この値では描くものがありません。',
+    ink: { body: '本体', dark: '影', edge: '縁', core: '中心', floor: '床' },
+    el: { fire: '火', water: '水', lightning: '雷', crystal: '水晶', light: '光', poison: '毒', shadow: '影' },
+    pa: { sweep: '横斬り', spin: '回転斬り', rising: '斬り上げ', falling: '袈裟斬り', overhead: '振り下ろし' },
+    tr: { solidity: ['硬さ', 'ガラスや氷のように砕けます'], fluidity: ['流れ', '水の膜、しぶき、しずく'], energy: ['エネルギー', '光の筋、稲妻、火花'], weight: ['重さ', '欠片が落ちる（+）か浮く（−）か'], sharpness: ['鋭さ', '尖るか丸いか'], glow: ['輝き', '放つ光。低いと煙になります'], turbulence: ['荒さ', '裂けた縁、渦、煙'] },
+    mo: { tilt: ['傾き', '°'], height: ['高さ', ' m'], blade: ['刃の長さ', '倍'], swing: ['振る時間', '秒'], after: ['消える時間', '秒'], hit: ['当たる瞬間', ''] },
+    la: { facets: '結晶の面', sheet: '水の膜', lines: '光の筋', burn: '炎', bolts: '稲妻の枝', edges: '縁の線', shards: '破片', splash: 'しぶき', claws: '水流の爪', droplets: 'しずく', sparks: '火花', wisps: '煙', glints: 'きらめき', haze: '光のもや', star: '命中の星', flash: '命中の閃光', ring: '衝撃の輪', swirl: '床の渦', pool: '床の光', dim: '周囲を暗く', aura: '周りの光', crest: '波頭', emission: '明るさ', opacity: '濃さ', gravity: '重力', drag: '空気抵抗', spread: '広がり', curl: '巻き', jagged: 'ぎざぎざ', break_start: '崩れ始め', break_span: '崩れる長さ', iridescence: '虹色' },
+  },
+  zh: {
+    lead: '调几个数字，就能做出斩击特效。', element: '属性', path: '轨迹', undo: '撤销', reset: '恢复初始值', dice: '随机',
+    matter: '性质', colour: '颜色', motion: '挥动的形状与时间', mirror: '反方向挥动', layers: '细节数值',
+    layersSay: '这些数值由上面的性质自动得出。拖动后会固定，双击名称可恢复自动。',
+    mix: '现在处于火与液体混合、两边都不像的区间。请稍微调整发光、粗糙或重量。',
+    export: '序列帧', exportSay: '一张背景透明的序列图，可用于 Unity、Godot 等引擎。', cell: '单格大小', grid: '格数',
+    straight: '以直通 Alpha 保存（通常关闭）', ground: '包含地面痕迹', make: '生成序列帧', save: '下载 ZIP',
+    files: '设置文件', copy: '复制', copied: '已复制', play: '播放', pause: '暂停', scrub: '时间', speed: '速度',
+    start: '正在启动生成器', failed: '此浏览器无法启动生成器。', making: '生成中', packing: '正在打包', old: '生成这张序列帧之后数值已更改。',
+    saved: '已保存', unsaved: '未保存。', nosave: '此界面无法保存文件，请在浏览器中打开页面。', empty: '这些数值没有可绘制的内容。',
+    ink: { body: '主体', dark: '暗部', edge: '边缘', core: '核心', floor: '地面' },
+    el: { fire: '火', water: '水', lightning: '雷电', crystal: '水晶', light: '光', poison: '毒', shadow: '暗影' },
+    pa: { sweep: '横斩', spin: '回旋斩', rising: '上挑', falling: '斜斩', overhead: '下劈' },
+    tr: { solidity: ['坚硬', '像玻璃和冰一样碎裂'], fluidity: ['流动', '水膜、水花、水滴'], energy: ['能量', '光线、闪电、火星'], weight: ['重量', '碎片下落（+）或上浮（−）'], sharpness: ['锋利', '尖锐或圆润'], glow: ['发光', '发出的光，低则变成烟'], turbulence: ['粗糙', '撕裂的边缘、漩涡、烟'] },
+    mo: { tilt: ['倾斜', '°'], height: ['高度', ' m'], blade: ['刀长', '倍'], swing: ['挥动时间', '秒'], after: ['消散时间', '秒'], hit: ['命中时刻', ''] },
+    la: { facets: '晶面', sheet: '水膜', lines: '光线', burn: '火焰', bolts: '闪电分叉', edges: '边缘线', shards: '碎片', splash: '水花', claws: '水流钩爪', droplets: '水滴', sparks: '火星', wisps: '烟', glints: '闪烁', haze: '光雾', star: '命中星光', flash: '命中闪光', ring: '冲击环', swirl: '地面漩涡', pool: '地面光', dim: '压暗周围', aura: '周围的光', crest: '浪尖', emission: '亮度', opacity: '浓度', gravity: '重力', drag: '空气阻力', spread: '扩散', curl: '卷曲', jagged: '锯齿', break_start: '开始破碎', break_span: '破碎时长', iridescence: '虹彩' },
+  },
+  'zh-tw': {
+    lead: '調幾個數字，就能做出斬擊特效。', element: '屬性', path: '軌跡', undo: '復原', reset: '恢復初始值', dice: '隨機',
+    matter: '性質', colour: '顏色', motion: '揮動的形狀與時間', mirror: '反方向揮動', layers: '細節數值',
+    layersSay: '這些數值由上面的性質自動得出。拖動後會固定，按兩下名稱可恢復自動。',
+    mix: '現在處於火與液體混合、兩邊都不像的區間。請稍微調整發光、粗糙或重量。',
+    export: '序列圖', exportSay: '一張背景透明的連續圖，可用於 Unity、Godot 等引擎。', cell: '單格大小', grid: '格數',
+    straight: '以直通 Alpha 儲存（通常關閉）', ground: '包含地面痕跡', make: '產生序列圖', save: '下載 ZIP',
+    files: '設定檔', copy: '複製', copied: '已複製', play: '播放', pause: '暫停', scrub: '時間', speed: '速度',
+    start: '正在啟動產生器', failed: '此瀏覽器無法啟動產生器。', making: '產生中', packing: '正在打包', old: '產生這張序列圖之後數值已變更。',
+    saved: '已儲存', unsaved: '未儲存。', nosave: '此畫面無法儲存檔案，請在瀏覽器中開啟頁面。', empty: '這些數值沒有可繪製的內容。',
+    ink: { body: '主體', dark: '暗部', edge: '邊緣', core: '核心', floor: '地面' },
+    el: { fire: '火', water: '水', lightning: '雷電', crystal: '水晶', light: '光', poison: '毒', shadow: '暗影' },
+    pa: { sweep: '橫斬', spin: '迴旋斬', rising: '上挑', falling: '斜斬', overhead: '下劈' },
+    tr: { solidity: ['堅硬', '像玻璃和冰一樣碎裂'], fluidity: ['流動', '水膜、水花、水滴'], energy: ['能量', '光線、閃電、火星'], weight: ['重量', '碎片落下（+）或上浮（−）'], sharpness: ['鋒利', '尖銳或圓潤'], glow: ['發光', '發出的光，低則變成煙'], turbulence: ['粗糙', '撕裂的邊緣、漩渦、煙'] },
+    mo: { tilt: ['傾斜', '°'], height: ['高度', ' m'], blade: ['刀長', '倍'], swing: ['揮動時間', '秒'], after: ['消散時間', '秒'], hit: ['命中時刻', ''] },
+    la: { facets: '晶面', sheet: '水膜', lines: '光線', burn: '火焰', bolts: '閃電分叉', edges: '邊緣線', shards: '碎片', splash: '水花', claws: '水流鉤爪', droplets: '水滴', sparks: '火星', wisps: '煙', glints: '閃爍', haze: '光霧', star: '命中星光', flash: '命中閃光', ring: '衝擊環', swirl: '地面漩渦', pool: '地面光', dim: '壓暗周圍', aura: '周圍的光', crest: '浪尖', emission: '亮度', opacity: '濃度', gravity: '重力', drag: '空氣阻力', spread: '擴散', curl: '捲曲', jagged: '鋸齒', break_start: '開始破碎', break_span: '破碎時長', iridescence: '虹彩' },
+  },
 };
 let store = {};
 try { store = JSON.parse(localStorage.getItem('slashfx') || '{}'); } catch { }
-let lang = store.lang || (navigator.language.startsWith('ko') ? 'ko' : 'en');
+// a page that shows this one inside itself says so in the address: #ja or #ja-embed
+const [asked, embed] = location.hash.slice(1).split(/-(?=embed$)/);
+const guess = n => /^zh/i.test(n) ? (/tw|hk|hant/i.test(n) ? 'zh-tw' : 'zh') : n.slice(0, 2);
+let lang = [asked, store.lang, guess(navigator.language)].find(l => l in words) || 'en';
+document.body.classList.toggle('embed', !!embed);
 const t = k => words[lang][k];
 
 // ---- workers
@@ -150,9 +205,9 @@ const fill = async () => {
   // the middle of the swing first, then outwards
   const order = [...next.keys()].sort((a, b) => Math.abs(a - m * 0.35) - Math.abs(b - m * 0.35));
   done = 0; whole = m * 4; progress();
-  for (const [w, h, weight] of [[320, 180, 1], [640, 360, 3]]) {
+  for (const [w, h, weight, rank] of [[320, 180, 1, 2], [640, 360, 3, 2.8]]) {
     await Promise.all(order.map(async k => {
-      const img = await picture(await ask('shot', [(k + 0.5) / m, w, h, 1], { scene: s, rank: 2, group: 'fill' }), w, h).catch(() => null);
+      const img = await picture(await ask('shot', [(k + 0.5) / m, w, h, 1], { scene: s, rank, group: 'fill' }), w, h).catch(() => null);
       if (s !== scene || !img) return;
       next[k] = { img };
       done += weight; progress();
@@ -263,9 +318,9 @@ const show = () => {
 };
 const showText = () => { $('toml1').textContent = scene.files[1]; $('toml2').textContent = scene.files[0]; };
 const speak = () => {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = { zh: 'zh-Hans', 'zh-tw': 'zh-Hant' }[lang] || lang;
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
-  $('lang').textContent = lang === 'ko' ? 'English' : '한국어';
+  $('lang').value = lang;
   $('play').textContent = t(playing ? 'pause' : 'play');
   $('scrub').ariaLabel = t('scrub'); $('speed').ariaLabel = t('speed');
   $('copy1').textContent = `element.toml ${t('copy')}`; $('copy2').textContent = `path.toml ${t('copy')}`;
@@ -276,7 +331,7 @@ const speak = () => {
   for (const [box, w] of [['elements', 'el'], ['paths', 'pa']]) for (const b of $(box).children) b.lastChild.textContent = t(w)[b.id.split('-')[1]];
 };
 
-$('lang').addEventListener('click', () => { lang = lang === 'ko' ? 'en' : 'ko'; speak(); if (presets) { show(); remember(); } });
+$('lang').addEventListener('change', e => { lang = e.target.value; speak(); if (presets) { show(); remember(); } });
 $('play').addEventListener('click', () => { playing = !playing; if (playing && clock >= 1) clock = 0; $('play').textContent = t(playing ? 'pause' : 'play'); });
 $('scrub').addEventListener('input', e => { playing = false; $('play').textContent = t('play'); clock = +e.target.value; track(e.target); shown(); });
 $('mirror').addEventListener('change', e => { state.move.mirror = e.target.checked; changed(); });
@@ -316,7 +371,7 @@ const makeBook = async () => {
     draw.clearRect(0, 0, sheet.width, sheet.height); sheet.hidden = false;
     let ready = 0;
     await Promise.all(Array.from({ length: all }, async (_, k) => {
-      const cell = await ask('cell', [...shape, straight, ground, ...box, k], { scene: s, rank: 3 });
+      const cell = await ask('cell', [...shape, straight, ground, ...box, k], { scene: s, rank: 1.5 });
       const X = k % g, Y = Math.floor(k / g);
       for (let y = 0; y < c; y++) px.set(cell.subarray(y * c * 4, (y + 1) * c * 4), ((Y * c + y) * size + X * c) * 4);
       // shown over the page's dark ground

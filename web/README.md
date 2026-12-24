@@ -1,5 +1,7 @@
 # Playground
 
+**Open it: <https://moonswork.stream/slash-lab/>**
+
 The generator compiled for the browser, with sliders. Nothing is sent anywhere: all drawing happens on your machine.
 
 ```

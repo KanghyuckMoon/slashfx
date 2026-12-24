@@ -1,4 +1,7 @@
-<p align="center"><img src="docs/slashfx.webp" width="100%" alt="The same spinning slash in fire, water, lightning, crystal, light and shadow"></p>
+<p align="center"><a href="https://moonswork.stream/slash-lab/#en"><img src="docs/slashfx.webp" width="100%" alt="The same spinning slash in fire, water, lightning, crystal, light and shadow"></a></p>
+
+<p align="center"><a href="https://moonswork.stream/slash-lab/#en"><img src="docs/try.svg" height="56" alt="Try it in your browser"></a></p>
+<p align="center">Nothing to install. <a href="https://moonswork.stream/slash-lab/#en">English</a> · <a href="https://moonswork.stream/slash-lab/#ko">한국어</a> · <a href="https://moonswork.stream/slash-lab/#ja">日本語</a> · <a href="https://moonswork.stream/slash-lab/#zh">简体中文</a> · <a href="https://moonswork.stream/slash-lab/#zh-tw">繁體中文</a></p>
 
 # slashfx
 
@@ -47,7 +50,8 @@ Built in: elements `fire water lightning crystal light poison shadow`, paths `sw
 
 ## Try it in a browser
 
-The [`web`](web) folder is a page with sliders for every setting that draws while you drag and saves the flipbook.
+[**moonswork.stream/slash-lab**](https://moonswork.stream/slash-lab/#en) has a slider for every setting, draws while you drag and saves the flipbook as a zip.
+All the drawing happens on your own machine. The page itself is in [`web`](web).
 
 ## Install
 

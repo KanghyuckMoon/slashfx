@@ -22,6 +22,7 @@ button:disabled{opacity:.45;cursor:default}
 .main:hover{background:var(--hot);filter:brightness(1.12)}
 header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:14px 20px}
 header p{color:var(--soft);flex:1 1 220px}
+.embed header{display:none}
 #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,380px);align-items:start}
 #left{position:sticky;top:0;max-height:100vh;overflow-y:auto}
 #stage{position:relative;background:var(--bg)}
@@ -72,7 +73,7 @@ pre{margin:8px 0;padding:12px;background:var(--bg);border-radius:6px;overflow:au
 <body>
 <header>
   <h1>slashfx</h1><p data-t="lead"></p>
-  <button id="lang" type="button"></button>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-tw">繁體中文</option></select>
 </header>
 <div id="app">
   <div id="left">

@@ -5,6 +5,7 @@ edition = "2021"
 rust-version = "1.87"
 license = "MIT"
 description = "Sword slash effects from two small settings files, exported as flipbooks for Unity, Godot and other engines"
+homepage = "https://moonswork.stream/slash-generator"
 repository = "https://github.com/KanghyuckMoon/slashfx"
 keywords = ["vfx", "gamedev", "flipbook", "sprite-sheet", "procedural"]
 categories = ["game-development", "graphics", "command-line-utilities"]
