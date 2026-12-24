@@ -1,0 +1,22 @@
+[package]
+name = "slashfx"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT"
+description = "Sword slash effects from two small settings files, exported as flipbooks for Unity, Godot and other engines"
+repository = "https://github.com/KanghyuckMoon/slashfx"
+keywords = ["vfx", "gamedev", "flipbook", "sprite-sheet", "procedural"]
+categories = ["game-development", "graphics", "command-line-utilities"]
+exclude = ["docs/*", "engines/*"]
+
+[dependencies]
+anyhow = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+# tests render pictures: unoptimised they take minutes
+[profile.dev]
+opt-level = 2

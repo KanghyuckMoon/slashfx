@@ -1,0 +1,16 @@
+# Woven lines of pure light.
+name = "light"
+[traits]
+solidity = 0.0
+fluidity = 0.0
+energy = 1.0
+weight = 0.15
+sharpness = 0.85
+glow = 1.0
+turbulence = 0.2
+[colours]
+body = ["#e80acd", "#3fecE7", "#f88cf2"]
+dark = "#14061e"
+edge = "#c5f6ff"
+core = "#fff2fc"
+floor = "#287a86"

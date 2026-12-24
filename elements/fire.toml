@@ -1,0 +1,16 @@
+# Tongues of flame, embers and smoke.
+name = "fire"
+[traits]
+solidity = 0.0
+fluidity = 0.7
+energy = 0.35
+weight = -0.5
+sharpness = 0.6
+glow = 0.85
+turbulence = 0.85
+[colours]
+body = ["#c8280a", "#ff6a10", "#ffb428"]
+dark = "#3a0a04"
+edge = "#ff8a20"
+core = "#fff0b8"
+floor = "#e04a10"

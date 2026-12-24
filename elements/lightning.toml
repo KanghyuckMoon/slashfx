@@ -1,0 +1,16 @@
+# Forking discharge.
+name = "lightning"
+[traits]
+solidity = 0.0
+fluidity = 0.0
+energy = 1.0
+weight = 0.1
+sharpness = 1.0
+glow = 1.0
+turbulence = 0.8
+[colours]
+body = ["#6a5cff", "#58b8ff", "#a8e0ff"]
+dark = "#140c3c"
+edge = "#8a7cff"
+core = "#f4f8ff"
+floor = "#4a6cff"

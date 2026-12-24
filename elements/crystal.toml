@@ -1,0 +1,16 @@
+# Iridescent cut glass.
+name = "crystal"
+[traits]
+solidity = 0.95
+fluidity = 0.05
+energy = 0.3
+weight = 0.45
+sharpness = 0.95
+glow = 0.65
+turbulence = 0.2
+[colours]
+body = ["#be82e1", "#b496f0", "#f0b4be", "#82e1d7", "#82dceb", "#cdf0ff", "#6eaaf5", "#50ebeb", "#e46ebc", "#8cafeb", "#f0a5d7", "#8264d2"]
+dark = "#46406e"
+edge = "#a0e1ff"
+core = "#eaf8ff"
+floor = "#6e9be6"

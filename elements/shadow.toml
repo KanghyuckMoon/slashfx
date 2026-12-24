@@ -1,0 +1,16 @@
+# Living smoke with a cold violet rim.
+name = "shadow"
+[traits]
+solidity = 0.1
+fluidity = 0.55
+energy = 0.55
+weight = -0.6
+sharpness = 0.6
+glow = 0.2
+turbulence = 0.95
+[colours]
+body = ["#4a2a78", "#6a2fa8", "#3a3070"]
+dark = "#07040e"
+edge = "#b45cff"
+core = "#dcb8ff"
+floor = "#4c1e86"

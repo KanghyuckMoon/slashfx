@@ -1,0 +1,16 @@
+# Thick venom that drips upward in bubbles.
+name = "poison"
+[traits]
+solidity = 0.0
+fluidity = 0.8
+energy = 0.1
+weight = -0.3
+sharpness = 0.2
+glow = 0.4
+turbulence = 0.85
+[colours]
+body = ["#6fbf1f", "#a8e62a", "#57c23c"]
+dark = "#1c0a30"
+edge = "#c8f55a"
+core = "#efffb0"
+floor = "#6aa81e"
