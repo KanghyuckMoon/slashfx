@@ -2,7 +2,7 @@
 //!
 //! Every moment is drawn twice, over black and over a dark grey. What differs between the two is what still shows
 //! through, so glass, refracting water, smoke and pure light all get their right coverage from one rule.
-use crate::{layers::Ctx, math::*, path::TAU_LIFE, render::{draw, Scene}, stage::*};
+use crate::{layers::Ctx, math::*, path::{TAU_LIFE, TAU_SWING}, render::{draw, Scene}, stage::*};
 use anyhow::{bail, Result};
 use rayon::prelude::*;
 
@@ -85,19 +85,33 @@ const HEM: f32 = 0.04;
 /// Share of the effect that may lie outside the picture on each side.
 const STRAY: f32 = 0.01;
 
-/// Draw the whole effect into one sheet. The picture is framed on what the effect covers over its whole life.
-pub fn make(scene: &Scene, s: Settings) -> Result<Flipbook> {
+/// What part of the view a picture shows: how much the small view is enlarged, and where the picture's corner then lies.
+#[derive(Clone, Copy, Debug)]
+pub struct Framing {
+    /// Enlargement.
+    pub k: f32,
+    /// Left edge, pixels.
+    pub x: f32,
+    /// Top edge, pixels.
+    pub y: f32,
+}
+
+// the effect is first looked for in a small, wide view
+const W: usize = 512;
+const H: usize = 384;
+fn small(scene: &Scene) -> Camera { scene.camera(320, 180).window(1.0, -((W - 320) as f32) / 2.0, -((H - 180) as f32) / 2.0, W, H) }
+
+fn valid(s: &Settings) -> Result<()> {
     let ([cw, ch], [nx, ny]) = (s.cell, s.grid);
     if cw < 16 || ch < 16 || nx == 0 || ny == 0 || nx * ny < 2 { bail!("a flipbook needs cells of 16 pixels or more and two pictures or more"); }
     if cw * nx > 16384 || ch * ny > 16384 { bail!("{}x{} pixels is more than a texture may have (16384)", cw * nx, ch * ny); }
-    let n = nx * ny;
-    // the last picture is empty, so an effect that is held on its end leaves nothing behind
-    let at = |k: usize| (k as f32 + 0.5) / (n as f32 - 0.5);
-    // find the effect in a small, wide view
-    const W: usize = 512;
-    const H: usize = 384;
-    let full = scene.camera(320, 180);
-    let small = full.window(1.0, -((W - 320) as f32) / 2.0, -((H - 180) as f32) / 2.0, W, H);
+    Ok(())
+}
+
+/// Find the picture that holds the effect over its whole life.
+pub fn frame(scene: &Scene, s: &Settings) -> Result<Framing> {
+    valid(s)?;
+    let small = small(scene);
     let looks: Vec<_> = (0..24).into_par_iter().map(|k| moment(scene, small, (k as f32 + 0.5) / 24.0, 1, s.ground)).collect();
     let seen: Vec<f32> = (0..W * H).into_par_iter().map(|i| (looks.iter().map(|m| m[i].0.peak().max(m[i].1)).fold(0.0, f32::max) - 0.02).max(0.0)).collect();
     if seen.iter().all(|v| *v <= 0.0) { bail!("the effect is empty"); }
@@ -109,30 +123,56 @@ pub fn make(scene: &Scene, s: Settings) -> Result<Flipbook> {
     };
     let across = span((0..W).map(|x| (0..H).map(|y| seen[y * W + x]).sum()).collect());
     let down = span((0..H).map(|y| seen[y * W..(y + 1) * W].iter().sum()).collect());
-    let (lo, hi) = ([across[0], down[0]], [across[1], down[1]]);
     let room = 1.0 - 2.0 * HEM;
+    let (w, h) = (s.cell[0] as f32, s.cell[1] as f32);
     // enlargement that fits the found box into the cell
-    let k = (cw as f32 * room / (hi[0] - lo[0])).min(ch as f32 * room / (hi[1] - lo[1])) * SS as f32;
-    let corner = |d: usize, size: usize| (lo[d] + hi[d]) * 0.5 * k - size as f32 * 0.5;
-    let (w, h) = (cw * SS, ch * SS);
-    let cam = small.window(k, corner(0, w), corner(1, h), w, h);
-    let mut rgba = vec![0u8; cw * nx * ch * ny * 4];
-    let edge = |x: usize, n: usize| { smooth(0.0, HEM, x.min(n - 1 - x) as f32 / n as f32) };
-    let cells: Vec<_> = (0..n).into_par_iter().map(|f| moment(scene, cam, at(f), SS, s.ground)).collect();
-    for (f, m) in cells.iter().enumerate() {
-        for y in 0..ch { for x in 0..cw {
-            let e = edge(x, cw) * edge(y, ch);
-            let (c, a) = (m[y * cw + x].0 * e, m[y * cw + x].1 * e);
-            let (c, a) = match s.alpha {
-                Alpha::Premultiplied => (c, a),
-                // light needs some coverage to be seen at all
-                Alpha::Straight => { let a = a.max(c.peak()); (if a > 0.0 { c / a } else { c }, a) }
-            };
-            let q = ((f / nx * ch + y) * cw * nx + f % nx * cw + x) * 4;
-            rgba[q..q + 4].copy_from_slice(&[encode(c.x), encode(c.y), encode(c.z), (sat(a) * 255.0 + 0.5) as u8]);
-        } }
-    }
-    let share = |p: V3| { let q = cam.project(p); [q.0 / w as f32, q.1 / h as f32] };
+    let k = (w * room / (across[1] - across[0])).min(h * room / (down[1] - down[0])) * SS as f32;
+    let corner = |d: [f32; 2], size: f32| (d[0] + d[1]) * 0.5 * k - size * SS as f32 * 0.5;
+    Ok(Framing { k, x: corner(across, w), y: corner(down, h) })
+}
+
+fn camera(scene: &Scene, s: &Settings, f: Framing) -> Camera { small(scene).window(f.k, f.x, f.y, s.cell[0] * SS, s.cell[1] * SS) }
+
+/// Picture `n` of the sheet as RGBA.
+pub fn cell(scene: &Scene, s: &Settings, framing: Framing, n: usize) -> Vec<u8> {
+    let [cw, ch] = s.cell;
+    // the last picture is empty, so an effect that is held on its end leaves nothing behind
+    let life = (n as f32 + 0.5) / ((s.grid[0] * s.grid[1]) as f32 - 0.5);
+    let edge = |x: usize, n: usize| smooth(0.0, HEM, x.min(n - 1 - x) as f32 / n as f32);
+    moment(scene, camera(scene, s, framing), life, SS, s.ground).iter().enumerate().flat_map(|(i, (c, a))| {
+        let e = edge(i % cw, cw) * edge(i / cw, ch);
+        let (c, a) = (*c * e, a * e);
+        let (c, a) = match s.alpha {
+            Alpha::Premultiplied => (c, a),
+            // light needs some coverage to be seen at all
+            Alpha::Straight => { let a = a.max(c.peak()); (if a > 0.0 { c / a } else { c }, a) }
+        };
+        [encode(c.x), encode(c.y), encode(c.z), (sat(a) * 255.0 + 0.5) as u8]
+    }).collect()
+}
+
+/// The sheet's description with no pictures in it yet.
+pub fn blank(scene: &Scene, s: Settings, framing: Framing) -> Flipbook {
+    let cam = camera(scene, &s, framing);
+    let (w, h) = (cam.w as f32, cam.h as f32);
+    let share = |p: V3| { let q = cam.project(p); [q.0 / w, q.1 / h] };
     let m = cam.pixels(cam.project(scene.sweep.centre).2);
-    Ok(Flipbook { settings: s, rgba, fps: (n as f32 - 0.5) / scene.sweep.spec.life, metres: [w as f32 / m, h as f32 / m], player: share(scene.sweep.player), hit: share(scene.sweep.hit_point), hit_seconds: scene.sweep.hit_tau() / crate::path::TAU_SWING * scene.sweep.spec.swing })
+    let spec = &scene.sweep.spec;
+    Flipbook { settings: s, rgba: vec![], fps: ((s.grid[0] * s.grid[1]) as f32 - 0.5) / spec.life, metres: [w / m, h / m], player: share(scene.sweep.player), hit: share(scene.sweep.hit_point), hit_seconds: scene.sweep.hit_tau() / TAU_SWING * spec.swing }
+}
+
+/// Draw the whole effect into one sheet.
+pub fn make(scene: &Scene, s: Settings) -> Result<Flipbook> {
+    let framing = frame(scene, &s)?;
+    let mut book = blank(scene, s, framing);
+    let ([cw, ch], [nx, ny]) = (s.cell, s.grid);
+    book.rgba = vec![0; cw * nx * ch * ny * 4];
+    let cells: Vec<_> = (0..nx * ny).into_par_iter().map(|n| cell(scene, &s, framing, n)).collect();
+    for (n, c) in cells.iter().enumerate() {
+        for (y, row) in c.chunks(cw * 4).enumerate() {
+            let q = ((n / nx * ch + y) * cw * nx + n % nx * cw) * 4;
+            book.rgba[q..q + cw * 4].copy_from_slice(row);
+        }
+    }
+    Ok(book)
 }

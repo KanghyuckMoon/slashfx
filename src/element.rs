@@ -61,6 +61,8 @@ macro_rules! look {
         impl Look {
             /// Names that may appear under `[layers]`.
             pub fn names() -> &'static [&'static str] { &[$(stringify!($n)),*] }
+            /// All values, in the order of [`Look::names`].
+            pub fn values(&self) -> Vec<f32> { vec![$(self.$n),*] }
             fn set(&mut self, name: &str, v: f32) -> bool { match name { $(stringify!($n) => self.$n = v,)* _ => return false } true }
         }
     };

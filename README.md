@@ -45,6 +45,10 @@ A path is a list of blade positions, so it can come from your own sword animatio
 
 Built in: elements `fire water lightning crystal light poison shadow`, paths `sweep spin rising falling overhead`.
 
+## Try it in a browser
+
+The [`web`](web) folder is a page with sliders for every setting that draws while you drag and saves the flipbook.
+
 ## Install
 
 With [Rust](https://rustup.rs) 1.87 or newer:

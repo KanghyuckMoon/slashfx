@@ -13,3 +13,12 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
       - run: cargo clippy --release --all-targets -- -D warnings
       - run: cargo test --release
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy --target wasm32-unknown-unknown && rustup default stable
+      - run: cargo clippy --release -- -D warnings
+        working-directory: web/wasm
+      - run: cargo build --release
+        working-directory: web/wasm

@@ -36,8 +36,11 @@ fn text(name: &str, built_in: &[(&str, &str)]) -> Result<String> {
 }
 
 /// Load a scene. `path` and `element` are each the name of a preset or of a settings file.
-pub fn load(path: &str, element: &str) -> Result<render::Scene> {
-    let p = toml::from_str(&text(path, presets::PATHS)?).with_context(|| format!("bad settings in path {path}"))?;
-    let e = toml::from_str(&text(element, presets::ELEMENTS)?).with_context(|| format!("bad settings in element {element}"))?;
+pub fn load(path: &str, element: &str) -> Result<render::Scene> { scene(&text(path, presets::PATHS)?, &text(element, presets::ELEMENTS)?) }
+
+/// A scene from the text of a path file and of an element file.
+pub fn scene(path: &str, element: &str) -> Result<render::Scene> {
+    let p = toml::from_str(path).context("bad path settings")?;
+    let e = toml::from_str(element).context("bad element settings")?;
     Ok(render::Scene { sweep: path::Sweep::new(p)?, element: element::Element::new(e)?, fix: Default::default() })
 }
